@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorry Love 🥺❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1a0310 0%, #000000 100%);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .container {
+      position: relative;
+      text-align: center;
+      z-index: 10;
+    }
+    .sorry-love {
+      font-size: 9rem;
+      font-weight: 900;
+      letter-spacing: -6px;
+      background: linear-gradient(90deg, #ff3366, #ff1493, #c71585);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px rgba(255, 20, 147, 0.8);
+      animation: pulseGlow 5s infinite alternate;
+    }
+    .ilove {
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: #ff69b4;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeText 4s infinite ease-in-out;
+      text-shadow: 0 0 30px #ff1493;
+    }
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 30px rgba(255,51,102,0.6); transform: scale(1); }
+      to   { text-shadow: 0 0 80px rgba(199,21,133,1), 0 0 120px rgba(255,20,147,0.7); transform: scale(1.03); }
+    }
+    @keyframes fadeText {
+      0%, 100% { opacity: 0; transform: translateY(20px); }
+      20%, 80% { opacity: 0.95; transform: translateY(0); }
+    }
+    .heart, .petal {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeAway linear infinite;
+    }
+    .heart {
+      font-size: 2.5rem;
+      color: #ff69b4;
+      text-shadow: 0 0 20px #ff1493;
+      animation-duration: 7s;
+      animation-timing-function: ease-out;
+    }
+    .petal {
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffb6c1, #ff69b4, #db7093);
+      border-radius: 40% 60% 50% 70%;
+      box-shadow: 0 0 15px rgba(255,105,180,0.7);
+      animation-duration: 14s;
+    }
+    @keyframes fadeAway {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0.4) rotate(0deg);
+      }
+      15% { opacity: 1; }
+      70% { opacity: 0.6; }
+      100% {
+        opacity: 0;
+        transform: translateY(-40vh) translateX(var(--drift)) scale(0.7) rotate(1080deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sorry-love">SORRY LOVE</div>
+  <div class="ilove">I love you langga 💕</div>
+</div>
+
+<script>
+  function create(type) {
+    const el = document.createElement('div');
+    el.className = type;
+    const rnd = Math.random();
+    const size = rnd * 1.5 + 0.8;
+    if (type === 'heart') {
+      el.textContent = ['❤️','💗','💞','💖'][Math.floor(rnd*4)]; // only positive hearts
+      el.style.fontSize = (size * 2.5) + 'rem';
+    } else {
+      el.style.width = el.style.height = (size * 20) + 'px';
+    }
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = (Math.random() * 40 + 60) + 'vh';
+    el.style.setProperty('--drift', (Math.random() - 0.5) * 500 + 'px');
+    el.style.animationDelay = Math.random() * 6 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 15000);
+  }
+
+  setInterval(() => {
+    create(Math.random() > 0.35 ? 'heart' : 'petal');
+  }, 280);
+
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => create(Math.random() > 0.3 ? 'heart' : 'petal'), i * 180);
+  }
+</script>
+
+</body>
+</html>
